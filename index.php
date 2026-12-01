@@ -105,7 +105,7 @@
             <div class="card-body p-4">
                 <div class="row g-4 align-items-center">
                     <div class="col-md-5">
-                        <a href="./first/3/web01/index.php" class="screenshot-box d-flex flex-column justify-content-center align-items-center p-2 text-center text-decoration-none">
+                        <a href="./first/3/web01/index.php" target="_blank" class="screenshot-box d-flex flex-column justify-content-center align-items-center p-2 text-center text-decoration-none">
                             <img src="./first/Bquiz-1.png" alt="題組一畫面截圖">
                         </a>
                     </div>
@@ -125,8 +125,8 @@
                             <span class="badge tech-badge">主次選單關聯</span>
                         </div>
                         <div class="d-flex gap-2">
-                            <a href="./first/3/web01/index.php" class="btn btn-primary btn-sm">觀看成果畫面</a>
-                            <a href="https://github.com/christophe-feng/Bquiz/tree/main/first/3/web01" class="btn btn-outline-secondary btn-sm">GitHub 原始碼</a>
+                            <a href="./first/3/web01/index.php" target="_blank" class="btn btn-primary btn-sm">觀看成果畫面</a>
+                            <a href="https://github.com/christophe-feng/Bquiz/tree/main/first/3/web01" target="_blank" class="btn btn-outline-secondary btn-sm">GitHub 原始碼</a>
                         </div>
                     </div>
                 </div>
@@ -141,7 +141,7 @@
             <div class="card-body p-4">
                 <div class="row g-4 align-items-center">
                     <div class="col-md-5">
-                        <a href="./second/3/web02/index.php" class="screenshot-box d-flex flex-column justify-content-center align-items-center p-2 text-center text-decoration-none">
+                        <a href="./second/3/web02/index.php" target="_blank" class="screenshot-box d-flex flex-column justify-content-center align-items-center p-2 text-center text-decoration-none">
                             <img src="./second/Bquiz-2.png" alt="題組二畫面截圖">
                         </a>
                     </div>
@@ -161,8 +161,8 @@
                             <span class="badge tech-badge">動態問卷統計</span>
                         </div>
                         <div class="d-flex gap-2">
-                            <a href="./second/3/web02/index.php" class="btn btn-primary btn-sm">觀看成果畫面</a>
-                            <a href="https://github.com/christophe-feng/Bquiz/tree/main/second/3/web02" class="btn btn-outline-secondary btn-sm">GitHub 原始碼</a>
+                            <a href="./second/3/web02/index.php" target="_blank" class="btn btn-primary btn-sm">觀看成果畫面</a>
+                            <a href="https://github.com/christophe-feng/Bquiz/tree/main/second/3/web02" target="_blank" class="btn btn-outline-secondary btn-sm">GitHub 原始碼</a>
                         </div>
                     </div>
                 </div>
@@ -177,7 +177,7 @@
             <div class="card-body p-4">
                 <div class="row g-4 align-items-center">
                     <div class="col-md-5">
-                        <a href="./third/2/web07/index.php" class="screenshot-box d-flex flex-column justify-content-center align-items-center p-2 text-center text-decoration-none">
+                        <a href="./third/2/web07/index.php" target="_blank" class="screenshot-box d-flex flex-column justify-content-center align-items-center p-2 text-center text-decoration-none">
                             <img src="./third/Bquiz-3.png" alt="題組三畫面截圖">
                         </a>
                     </div>
@@ -197,8 +197,8 @@
                             <span class="badge tech-badge">座位矩陣防呆</span>
                         </div>
                         <div class="d-flex gap-2">
-                            <a href="./third/2/web07/index.php" class="btn btn-primary btn-sm">觀看成果畫面</a>
-                            <a href="https://github.com/christophe-feng/Bquiz/tree/main/third/2/web07" class="btn btn-outline-secondary btn-sm">GitHub 原始碼</a>
+                            <a href="./third/2/web07/index.php" target="_blank" class="btn btn-primary btn-sm">觀看成果畫面</a>
+                            <a href="https://github.com/christophe-feng/Bquiz/tree/main/third/2/web07" target="_blank" class="btn btn-outline-secondary btn-sm">GitHub 原始碼</a>
                         </div>
                     </div>
                 </div>
@@ -213,7 +213,7 @@
             <div class="card-body p-4">
                 <div class="row g-4 align-items-center">
                     <div class="col-md-5">
-                        <a href="./fourth/2/web04/index.php" class="screenshot-box d-flex flex-column justify-content-center align-items-center p-2 text-center text-decoration-none">
+                        <a href="./fourth/2/web04/index.php" target="_blank" class="screenshot-box d-flex flex-column justify-content-center align-items-center p-2 text-center text-decoration-none">
                             <img src="./fourth/Bquiz-4.png" alt="題組四畫面截圖">
                         </a>
                     </div>
@@ -233,8 +233,8 @@
                             <span class="badge tech-badge">RBAC 權限管理</span>
                         </div>
                         <div class="d-flex gap-2">
-                            <a href="./fourth/2/web04/index.php" class="btn btn-primary btn-sm">觀看成果畫面</a>
-                            <a href="https://github.com/christophe-feng/Bquiz/tree/main/fourth/2/web04" class="btn btn-outline-secondary btn-sm">GitHub 原始碼</a>
+                            <a href="./fourth/2/web04/index.php" target="_blank" class="btn btn-primary btn-sm">觀看成果畫面</a>
+                            <a href="https://github.com/christophe-feng/Bquiz/tree/main/fourth/2/web04" target="_blank" class="btn btn-outline-secondary btn-sm">GitHub 原始碼</a>
                         </div>
                     </div>
                 </div>
