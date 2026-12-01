@@ -72,7 +72,7 @@
     <header class="header-bar py-4 mb-4">
         <div class="container portfolio-container text-center">
             <h1 class="h3 fw-bold text-primary mb-2">網頁設計乙級術科成果展示</h1>
-            <p class="text-secondary mb-2">開發環境：PHP 8 + MySQL (XAMPP) / HTML5 / CSS3 / Vanilla JS</p>
+            <p class="text-secondary mb-2">開發環境：PHP 8 + MySQL (XAMPP) / HTML5 / CSS3 / JavaScript</p>
         </div>
     </header>
 
