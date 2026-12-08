@@ -85,7 +85,7 @@
             <div class="card-body p-4">
                 <h2 class="h5 fw-bold border-bottom pb-2 mb-3">關於本作品集</h2>
                 <p class="mb-2 text-secondary" style="line-height: 1.7;">
-                    這是我準備「技術士技能檢定－網頁設計乙級」期間所完成的四個術科題組實作整理。每個題組都從零開始建置資料庫、撰寫後台管理系統（CRUD）以及前台互動功能，並針對資料安全與分頁查詢進行了基礎練習。
+                    這是我準備「技術士技能檢定－網頁設計乙級」期間所完成的四個術科題組實作整理。每個題組都從零開始建置資料庫、撰寫後台管理系統（CRUD）以及前台互動功能，並針對分頁查詢進行了基礎練習。
                 </p>
                 <div class="d-flex flex-wrap gap-2 mt-3">
                     <span class="badge tech-badge px-2 py-1">HTML / CSS</span>
