@@ -10,8 +10,8 @@
         <?php
         $posters = $Poster->all(" ORDER BY `rank` ASC");
         foreach ($posters as $idx => $poster):
-            $prev_id=($idx>0)?$posters[$idx-1]['id']:$poster['id'];
-            $next_id=(count($posters)-1>$idx)?$posters[$idx+1]['id']:$poster['id'];
+            $prev_id = ($idx > 0) ? $posters[$idx - 1]['id'] : $poster['id'];
+            $next_id = (count($posters) - 1 > $idx) ? $posters[$idx + 1]['id'] : $poster['id'];
         ?>
             <div style="display: flex;justify-content:space-between;margin:3px 0;">
                 <div class="ct" style="width: 25%;">
@@ -67,9 +67,11 @@
 </form>
 
 <script>
-    $(".sw").on("click",function(){
-        let ids=$(this).data("sw").split("-");
-        $.post("./api/sw.php",{ids},(res)=>{
+    $(".sw").on("click", function() {
+        let ids = $(this).data("sw").split("-");
+        $.post("./api/sw.php", {
+            ids
+        }, (res) => {
             location.reload();
         })
     })

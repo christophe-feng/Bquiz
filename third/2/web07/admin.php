@@ -1,11 +1,11 @@
 <?php
 include_once "./api/db.php";
-if(isset($_POST['acc'])){
-  if($_POST['acc']=='admin' && $_POST['pw']=='1234'){
-    $_SESSION['login']=1;
-  }else{
-    echo "<script>alert('帳號或密碼錯誤')</script>";
-  }
+if (isset($_POST['acc'])) {
+    if ($_POST['acc'] == 'admin' && $_POST['pw'] == '1234') {
+        $_SESSION['login'] = 1;
+    } else {
+        echo "<script>alert('帳號或密碼錯誤')</script>";
+    }
 }
 ?>
 <!DOCTYPE html
@@ -39,49 +39,49 @@ if(isset($_POST['acc'])){
         </div>
         <div id="mm">
             <?php
-    if(isset($_SESSION['login'])){
-      ?>
+            if (isset($_SESSION['login'])) {
+            ?>
 
-            <div class="ct a rb" style="position:relative; width:101.5%; left:-1%; padding:3px; top:-9px;">
-                <a href="#">網站標題管理</a>|
-                <a href="#">動態文字管理</a>|
-                <a href="?do=poster">預告片海報管理</a>|
-                <a href="?do=movie">院線片管理</a>|
-                <a href="?do=order">電影訂票管理</a>
-            </div>
-            <?php
-$do=$_GET['do']??'main';
-$file="./back/".$do.".php";
-if(file_exists($file)){
-  include $file;
-  }else{
-    include "./back/main.php";
-    }
-    }else{
-      ?>
-            <form action="?" method="post">
-                <h2 class="ct">管理登入</h2>
-                <table style="width: 50%;margin:auto;">
-                    <tr>
-                        <td>帳號：</td>
-                        <td>
-                            <input type="text" name="acc" id="acc">
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>密碼：</td>
-                        <td>
-                            <input type="password" name="pw" id="pw">
-                        </td>
-                    </tr>
-                </table>
-                <div class="ct">
-                    <input type="submit" value="登入">
+                <div class="ct a rb" style="position:relative; width:101.5%; left:-1%; padding:3px; top:-9px;">
+                    <a href="#">網站標題管理</a>|
+                    <a href="#">動態文字管理</a>|
+                    <a href="?do=poster">預告片海報管理</a>|
+                    <a href="?do=movie">院線片管理</a>|
+                    <a href="?do=order">電影訂票管理</a>
                 </div>
-            </form>
+                <?php
+                $do = $_GET['do'] ?? 'main';
+                $file = "./back/" . $do . ".php";
+                if (file_exists($file)) {
+                    include $file;
+                } else {
+                    include "./back/main.php";
+                }
+            } else {
+                ?>
+                <form action="?" method="post">
+                    <h2 class="ct">管理登入</h2>
+                    <table style="width: 50%;margin:auto;">
+                        <tr>
+                            <td>帳號：</td>
+                            <td>
+                                <input type="text" name="acc" id="acc">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>密碼：</td>
+                            <td>
+                                <input type="password" name="pw" id="pw">
+                            </td>
+                        </tr>
+                    </table>
+                    <div class="ct">
+                        <input type="submit" value="登入">
+                    </div>
+                </form>
             <?php
-    }
-    ?>
+            }
+            ?>
         </div>
         <div id="bo"> ©Copyright 2010~2014 ABC影城 版權所有 </div>
     </div>
