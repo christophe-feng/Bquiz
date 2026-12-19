@@ -3,6 +3,10 @@ session_start();
 
 class DB
 {
+    // private $dsn = "mysql:host=localhost;dbname=db01;charset=utf8";
+    // private $table;
+    // private $pdo;
+
     protected $pdo;
     protected $table;
 
@@ -120,7 +124,8 @@ class DB
     }
 }
 
-function q($sql){
+function q($sql)
+{
     $host   = getenv('DB_HOST') ?: '127.0.0.1';
     $port   = getenv('DB_PORT') ?: '3306';
     $user   = getenv('DB_USERNAME') ?: 'root';

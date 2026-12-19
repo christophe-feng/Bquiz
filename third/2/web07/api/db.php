@@ -2,22 +2,27 @@
 session_start();
 date_default_timezone_set("Asia/Taipei");
 
-$levelStr=[
-    1=>"普遍級",
-    2=>"輔導級",
-    3=>"保護級",
-    4=>"限制級"
+$levelStr = [
+    1 => "普遍級",
+    2 => "輔導級",
+    3 => "保護級",
+    4 => "限制級"
 ];
 
-$duration=[
-    1=>"14:00 ~ 16:00",
-    2=>"16:00 ~ 18:00",
-    3=>"18:00 ~ 20:00",
-    4=>"20:00 ~ 22:00",
-    5=>"22:00 ~ 24:00"
+$duration = [
+    1 => "14:00 ~ 16:00",
+    2 => "16:00 ~ 18:00",
+    3 => "18:00 ~ 20:00",
+    4 => "20:00 ~ 22:00",
+    5 => "22:00 ~ 24:00"
 ];
 
-class DB{
+class DB
+{
+    // private $dsn = "mysql:host=localhost;dbname=db01;charset=utf8";
+    // private $table;
+    // private $pdo;
+
     protected $pdo;
     protected $table;
 
@@ -35,7 +40,7 @@ class DB{
         $dbname   = 'db03';
 
         $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
-        
+
         $this->pdo = new PDO($dsn, $user, $password, [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -43,122 +48,133 @@ class DB{
         ]);
     }
 
-    function all(...$arg){
-        $sql="SELECT * FROM $this->table ";
-        if(isset($arg[0])){
-            if(is_array($arg[0])){
-                $where=$this->array2sql($arg[0]);
-                $sql .= " WHERE ".join(" AND ",$where);
-            }else{
-                $sql .=$arg[0];
+    function all(...$arg)
+    {
+        $sql = "SELECT * FROM $this->table ";
+        if (isset($arg[0])) {
+            if (is_array($arg[0])) {
+                $where = $this->array2sql($arg[0]);
+                $sql .= " WHERE " . join(" AND ", $where);
+            } else {
+                $sql .= $arg[0];
             }
         }
-        if(isset($arg[1])){
+        if (isset($arg[1])) {
             $sql .= $arg[1];
         }
         return $this->pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    function find($id){
-        $sql="SELECT * FROM $this->table ";
-        if(is_array($id)){
-            $where=$this->array2sql($id);
-            $sql .= " WHERE ".join(" AND ",$where);
-        }else{
+    function find($id)
+    {
+        $sql = "SELECT * FROM $this->table ";
+        if (is_array($id)) {
+            $where = $this->array2sql($id);
+            $sql .= " WHERE " . join(" AND ", $where);
+        } else {
             $sql .= " WHERE `id`='{$id}'";
         }
         return $this->pdo->query($sql)->fetch(PDO::FETCH_ASSOC);
     }
-    function save($array){
-        if(isset($array['id'])){
-            $set=$this->array2sql($array);
-            $sql="UPDATE $this->table SET ".join(",",$set). " WHERE `id`='{$array['id']}'";
-        }else{
-            $cols=array_keys($array);
-            $sql="INSERT INTO $this->table (`".join("`,`",$cols)."`) VALUES('".join("','",$array)."')";
+    function save($array)
+    {
+        if (isset($array['id'])) {
+            $set = $this->array2sql($array);
+            $sql = "UPDATE $this->table SET " . join(",", $set) . " WHERE `id`='{$array['id']}'";
+        } else {
+            $cols = array_keys($array);
+            $sql = "INSERT INTO $this->table (`" . join("`,`", $cols) . "`) VALUES('" . join("','", $array) . "')";
         }
         return $this->pdo->exec($sql);
     }
 
-    function del($id){
-        $sql="DELETE FROM $this->table ";
-        if(is_array($id)){
-            $where=$this->array2sql($id);
-            $sql .= " WHERE ".join(" AND ",$where);
-        }else{
+    function del($id)
+    {
+        $sql = "DELETE FROM $this->table ";
+        if (is_array($id)) {
+            $where = $this->array2sql($id);
+            $sql .= " WHERE " . join(" AND ", $where);
+        } else {
             $sql .= " WHERE `id`='{$id}'";
         }
         return $this->pdo->exec($sql);
     }
 
-    function count(...$arg){
-        $sql="SELECT count(*) FROM $this->table ";
-        if(isset($arg[0])){
-            if(is_array($arg[0])){
-                $where=$this->array2sql($arg[0]);
-                $sql .= " WHERE ".join(" AND ",$where);
-            }else{
-                $sql .=$arg[0];
+    function count(...$arg)
+    {
+        $sql = "SELECT count(*) FROM $this->table ";
+        if (isset($arg[0])) {
+            if (is_array($arg[0])) {
+                $where = $this->array2sql($arg[0]);
+                $sql .= " WHERE " . join(" AND ", $where);
+            } else {
+                $sql .= $arg[0];
             }
         }
-        if(isset($arg[1])){
+        if (isset($arg[1])) {
             $sql .= $arg[1];
         }
         return $this->pdo->query($sql)->fetchColumn();
     }
 
-    function sum($col,...$arg){
-        $sql="SELECT sum(`$col`) FROM $this->table ";
-        if(isset($arg[0])){
-            if(is_array($arg[0])){
-                $where=$this->array2sql($arg[0]);
-                $sql .= " WHERE ".join(" AND ",$where);
-            }else{
-                $sql .=$arg[0];
+    function sum($col, ...$arg)
+    {
+        $sql = "SELECT sum(`$col`) FROM $this->table ";
+        if (isset($arg[0])) {
+            if (is_array($arg[0])) {
+                $where = $this->array2sql($arg[0]);
+                $sql .= " WHERE " . join(" AND ", $where);
+            } else {
+                $sql .= $arg[0];
             }
         }
-        if(isset($arg[1])){
+        if (isset($arg[1])) {
             $sql .= $arg[1];
         }
         return $this->pdo->query($sql)->fetchColumn();
     }
 
-    function max($col,...$arg){
-        $sql="SELECT max(`$col`) FROM $this->table ";
-        if(isset($arg[0])){
-            if(is_array($arg[0])){
-                $where=$this->array2sql($arg[0]);
-                $sql .= " WHERE ".join(" AND ",$where);
-            }else{
-                $sql .=$arg[0];
+    function max($col, ...$arg)
+    {
+        $sql = "SELECT max(`$col`) FROM $this->table ";
+        if (isset($arg[0])) {
+            if (is_array($arg[0])) {
+                $where = $this->array2sql($arg[0]);
+                $sql .= " WHERE " . join(" AND ", $where);
+            } else {
+                $sql .= $arg[0];
             }
         }
-        if(isset($arg[1])){
+        if (isset($arg[1])) {
             $sql .= $arg[1];
         }
         return $this->pdo->query($sql)->fetchColumn();
     }
 
-    private function array2sql($array){
-        $tmp=[];
-        foreach($array as $key => $value){
-            $tmp[]="`$key`='$value'";
+    private function array2sql($array)
+    {
+        $tmp = [];
+        foreach ($array as $key => $value) {
+            $tmp[] = "`$key`='$value'";
         }
         return $tmp;
     }
 }
 
-function dd($array){
+function dd($array)
+{
     echo "<pre>";
     print_r($array);
     echo "</pre>";
 }
 
-function to($url){
-    header("location:".$url);
+function to($url)
+{
+    header("location:" . $url);
 }
 
-function q($sql){
+function q($sql)
+{
     $host   = getenv('DB_HOST') ?: '127.0.0.1';
     $port   = getenv('DB_PORT') ?: '3306';
     $user   = getenv('DB_USERNAME') ?: 'root';
@@ -172,6 +188,6 @@ function q($sql){
     return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
 }
 
-$Poster=new DB('posters');
-$Movie=new DB('movies');
-$Order=new DB('orders');
+$Poster = new DB('posters');
+$Movie = new DB('movies');
+$Order = new DB('orders');

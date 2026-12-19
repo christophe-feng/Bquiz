@@ -10,6 +10,10 @@ class DB
         4 => "慢性病防治"
     ];
 
+    // private $dsn = "mysql:host=localhost;dbname=db01;charset=utf8";
+    // private $table;
+    // private $pdo;
+
     protected $pdo;
     protected $table;
 
@@ -27,7 +31,7 @@ class DB
         $dbname   = 'db12';
 
         $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
-        
+
         $this->pdo = new PDO($dsn, $user, $password, [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -147,7 +151,8 @@ class DB
 }
 
 //還不熟悉
-function q($sql){
+function q($sql)
+{
     $host   = getenv('DB_HOST') ?: '127.0.0.1';
     $port   = getenv('DB_PORT') ?: '3306';
     $user   = getenv('DB_USERNAME') ?: 'root';

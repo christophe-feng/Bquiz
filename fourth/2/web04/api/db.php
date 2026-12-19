@@ -3,6 +3,10 @@ session_start();
 
 class DB
 {
+    // private $dsn = "mysql:host=localhost;dbname=db01;charset=utf8";
+    // private $table;
+    // private $pdo;
+
     protected $pdo;
     protected $table;
 
@@ -20,7 +24,7 @@ class DB
         $dbname   = 'db04';
 
         $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
-        
+
         $this->pdo = new PDO($dsn, $user, $password, [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -97,42 +101,47 @@ class DB
         }
         return $this->pdo->query($sql)->fetchColumn();
     }
-    function sum($col, ...$arg) {
-        $sql="SELECT sum(`$col`) FROM $this->table";
-        if(isset($arg[0])){
-            if(is_array($arg[0])){
-                $where=$this->array2sql($arg[0]);
-                $sql .=" WHERE ".join(" AND ",$where);
-            }else{
-                $sql .=$arg[0];
+    function sum($col, ...$arg)
+    {
+        $sql = "SELECT sum(`$col`) FROM $this->table";
+        if (isset($arg[0])) {
+            if (is_array($arg[0])) {
+                $where = $this->array2sql($arg[0]);
+                $sql .= " WHERE " . join(" AND ", $where);
+            } else {
+                $sql .= $arg[0];
             }
         }
-        if(isset($arg[1])){
-            $sql .=$arg[1];
+        if (isset($arg[1])) {
+            $sql .= $arg[1];
         }
         return $this->pdo->query($sql)->fetchColumn();
     }
 
-    private function array2sql($array){
-        $tmp=[];
-        foreach($array as $key => $value){
-            $tmp[]="`$key`='$value'";
+    private function array2sql($array)
+    {
+        $tmp = [];
+        foreach ($array as $key => $value) {
+            $tmp[] = "`$key`='$value'";
         }
         return $tmp;
     }
 }
 
-function dd($array){
+function dd($array)
+{
     echo "<pre>";
     print_r($array);
     echo "</pre>";
 }
 
-function to($url){
-    header("location:".$url);
+function to($url)
+{
+    header("location:" . $url);
 }
 
-function q($sql){
+function q($sql)
+{
     $host   = getenv('DB_HOST') ?: '127.0.0.1';
     $port   = getenv('DB_PORT') ?: '3306';
     $user   = getenv('DB_USERNAME') ?: 'root';
@@ -146,11 +155,9 @@ function q($sql){
     return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
 }
 
-$Bot=new DB('bot');
-$Mem=new DB('members');
-$Admin=new DB('admin');
-$Type=new DB('types');
-$Item=new DB('items');
-$Order=new DB('orders');
-
-?>
+$Bot = new DB('bot');
+$Mem = new DB('members');
+$Admin = new DB('admin');
+$Type = new DB('types');
+$Item = new DB('items');
+$Order = new DB('orders');
