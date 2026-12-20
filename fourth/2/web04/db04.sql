@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- 主機： 127.0.0.1
--- 產生時間： 2026-02-24 09:31:08
+-- 產生時間： 2026-12-20 16:41:11
 -- 伺服器版本： 10.4.32-MariaDB
 -- PHP 版本： 8.2.12
 
@@ -39,7 +39,7 @@ CREATE TABLE `admin` (
 --
 
 INSERT INTO `admin` (`id`, `acc`, `pw`, `pr`) VALUES
-(1, 'admin', '1234', 'a:5:{i:0;s:1:\"1\";i:1;s:1:\"2\";i:2;s:1:\"3\";i:3;s:1:\"4\";i:4;s:1:\"5\";}'),
+(1, 'admin', '12345678', 'a:5:{i:0;s:1:\"1\";i:1;s:1:\"2\";i:2;s:1:\"3\";i:3;s:1:\"4\";i:4;s:1:\"5\";}'),
 (2, 'test', '5678', 'a:2:{i:0;s:1:\"1\";i:1;s:1:\"4\";}'),
 (5, 'hello123', 'hello123', 'a:2:{i:0;s:1:\"2\";i:1;s:1:\"3\";}');
 
@@ -109,7 +109,7 @@ CREATE TABLE `members` (
   `tel` text NOT NULL,
   `address` text NOT NULL,
   `email` text NOT NULL,
-  `reg_date` date NOT NULL DEFAULT current_timestamp()
+  `reg_date` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -117,8 +117,8 @@ CREATE TABLE `members` (
 --
 
 INSERT INTO `members` (`id`, `acc`, `pw`, `name`, `tel`, `address`, `email`, `reg_date`) VALUES
-(1, 'hello123', 'hello123', 'hello', '0987654321', 'abcdefg', 'hello123@gmail.com', '2026-02-21'),
-(3, 'happy', 'happy', 'happy123', '0123456789', 'aaaaaaaaa', 'happy@gmail.com', '2026-02-21');
+(1, 'hello123', 'hello123', 'hello', '0987654321', 'abcdefg', 'hello123@gmail.com', '2026-02-21 00:00:00'),
+(3, 'happy', 'happy', 'happy123', '0123456789', 'aaaaaaaaa', 'happy@gmail.com', '2026-02-21 00:00:00');
 
 -- --------------------------------------------------------
 
@@ -136,8 +136,15 @@ CREATE TABLE `orders` (
   `email` text NOT NULL,
   `sum` int(10) UNSIGNED NOT NULL,
   `cart` text NOT NULL,
-  `order_date` timestamp NOT NULL DEFAULT current_timestamp()
+  `order_date` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- 傾印資料表的資料 `orders`
+--
+
+INSERT INTO `orders` (`id`, `no`, `acc`, `name`, `tel`, `address`, `email`, `sum`, `cart`, `order_date`) VALUES
+(2, 4294967295, 'happy', 'happy123', '0123456789', 'aaaaaaaaa', 'happy@gmail.com', 4705, 'a:2:{i:2;s:1:\"3\";i:5;s:1:\"1\";}', '2026-02-24');
 
 -- --------------------------------------------------------
 
@@ -240,7 +247,7 @@ ALTER TABLE `members`
 -- 使用資料表自動遞增(AUTO_INCREMENT) `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- 使用資料表自動遞增(AUTO_INCREMENT) `types`
